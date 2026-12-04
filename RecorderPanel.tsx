@@ -34,6 +34,7 @@ import {
   OffsetScrubber,
   synthesizeCuePoints,
 } from '@signalsandsorcery/plugin-sdk';
+import { recordingStatusText, useElapsed } from './recordingStatus';
 
 interface Take {
   /** Tracktion engine track id (PluginTrackHandle.id). */
@@ -655,6 +656,7 @@ export const RecorderPanel: React.FC<PluginUIProps> = ({
   const canRecord =
     blockedReason === null && (recorder.state === 'idle' || recorder.state === 'error');
   const isRecording = recorder.state === 'arming' || recorder.state === 'recording';
+  const elapsedMs = useElapsed(isRecording);
 
   return (
     <div className="flex flex-col gap-2 p-3" data-testid="recorder-panel">
@@ -675,7 +677,7 @@ export const RecorderPanel: React.FC<PluginUIProps> = ({
               blockedReason
             )
           ) : isRecording ? (
-            `Recording — ${recorder.chunksFinalized} take${recorder.chunksFinalized === 1 ? '' : 's'} captured`
+            recordingStatusText(elapsedMs)
           ) : recorder.state === 'stopping' ? (
             'Finalizing takes…'
           ) : (
