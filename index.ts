@@ -10,7 +10,7 @@
  *
  * Engine recording RPCs (`startTrackRecording` / `stopTrackRecording` /
  * `markRecordingChunkBoundary`) are implemented in the C++ engine
- * (Phase 1) and bridged through the TS Tracktion bridge (Phase 2).
+ * (Phase 1) and bridged through the TS OE bridge (Phase 2).
  */
 
 import type { ComponentType } from 'react';

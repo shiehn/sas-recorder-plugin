@@ -20,10 +20,10 @@
  * recording. It buffers `RecordingChunkFinalizedEvent` payloads in memory
  * and emits a single `onSessionFinalized(chunks)` callback on stop. The
  * caller (RecorderPanel) processes the full list in a tight batch — this
- * keeps the audio thread free from Tracktion track-creation pressure
+ * keeps the audio thread free from OE track-creation pressure
  * during the live capture window.
  *
- * The 1:1 mapping (one chunk → one Tracktion track) is preserved; only
+ * The 1:1 mapping (one chunk → one OE track) is preserved; only
  * the *timing* of track creation moves to stop.
  */
 
@@ -64,7 +64,7 @@ export interface UseRecorderOptions {
    * Called once when a session ends cleanly via `stop()` with the full
    * ordered list of finalized chunks (boundary chunks + the final chunk
    * from the stop call). The caller is responsible for batch-creating
-   * Tracktion tracks from these chunks.
+   * OE tracks from these chunks.
    */
   onSessionFinalized: (chunks: RecordingChunkFinalizedEvent[]) => void | Promise<void>;
 }

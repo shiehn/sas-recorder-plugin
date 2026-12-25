@@ -6,7 +6,7 @@
  *     This panel just shows a hint when no input is configured.
  *   - Per-chunk track creation moved to STOP — the panel buffers
  *     RecordingChunkFinalizedEvents during recording (via useRecorder)
- *     and batch-creates Tracktion tracks once the user clicks Stop.
+ *     and batch-creates OE tracks once the user clicks Stop.
  *     Avoids audio-thread pressure during the live capture window.
  *   - 1:1 mapping preserved: each chunk → one audio track in the scene.
  *     Users delete takes manually via the ✕ on each row.
@@ -37,7 +37,7 @@ import {
 import { recordingStatusText, useElapsed } from './recordingStatus';
 
 interface Take {
-  /** Tracktion engine track id (PluginTrackHandle.id). */
+  /** OE engine track id (PluginTrackHandle.id). */
   trackId: string;
   /** Database row id (PluginTrackHandle.dbId). */
   dbId: string;
@@ -210,9 +210,9 @@ export const RecorderPanel: React.FC<PluginUIProps> = ({
   }, [host]);
 
   /**
-   * Batch-create Tracktion tracks from the chunks captured during the
+   * Batch-create OE tracks from the chunks captured during the
    * recording session. Called once when `useRecorder.stop()` resolves —
-   * NOT per-chunk. This keeps Tracktion mutation off the audio thread
+   * NOT per-chunk. This keeps OE mutation off the audio thread
    * during the live capture window; instead, all N tracks appear in one
    * tight loop after the user clicks Stop.
    */
@@ -401,7 +401,7 @@ export const RecorderPanel: React.FC<PluginUIProps> = ({
     });
   }, [recorder, host]);
 
-  // Take preview playback — drives the EXISTING Tracktion track for
+  // Take preview playback — drives the EXISTING OE track for
   // the take through the engine, so playback honors any FX, the
   // recorder's per-take offset, and stays sample-locked to the rest
   // of the scene. ▶ on a take = solo it + ensure loop-a is playing;
@@ -742,7 +742,7 @@ export const RecorderPanel: React.FC<PluginUIProps> = ({
 
       {/* Take list — uses SDK TrackRow so takes look and behave like
           AI audio tracks: M/S/volume/pan/delete. Each take is a real
-          Tracktion track (created at session-finalize), so the same
+          OE track (created at session-finalize), so the same
           host calls back the engine. WaveformView in the contentSlot
           spans the full loop length so partial last chunks show a flat
           tail rather than being stretched to fill. */}
